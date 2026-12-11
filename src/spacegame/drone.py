@@ -1,0 +1,62 @@
+from spacegame.config import CONFIG
+from spacegame.constants import Direction, Resource, Terrain
+
+class OutOfFuelError(Exception):
+    pass
+
+class Drone:
+    def __init__(self,id) -> None:
+        self.id = id
+        self.x = 0
+        self.y = 0
+        self.max_fuel = CONFIG["drone"]["max_fuel"]
+        self.fuel = self.max_fuel
+        self.cargo:dict[Resource, int] = {}
+        self.max_cargo = CONFIG["drone"]["max_cargo"]
+
+    def move(self, direction, game) -> bool:
+        if not isinstance(direction,Direction):
+            raise TypeError(f"move() には Direction を渡してください({direction!r} が渡されました)")
+
+        cost = CONFIG["fuel_cost"]["move"]
+
+        if self.fuel < cost:
+            raise OutOfFuelError("燃料が足りません")
+
+        nx = self.x + direction.dx
+        ny = self.y + direction.dy
+
+        tile = game.world.get_tile(nx,ny)
+        if tile.terrain == Terrain.CRATER:
+            return False
+
+        if game.drone_at(nx,ny) is not None:
+            return False
+
+        self.x,self.y = nx,ny
+        self.fuel -= cost
+        return True
+    
+    def drill(self, game) -> bool:
+        cost = CONFIG["fuel_cost"]["drill"]
+
+        if self.fuel < cost:
+            raise OutOfFuelError("燃料が足りません")
+
+        tile = game.world.get_tile(self.x,self.y)
+        res = tile.resource
+        if res == Resource.NONE:
+            return False
+
+        if sum(self.cargo.values()) >= self.max_cargo:
+            return False
+
+        tile.resource = Resource.NONE
+
+        self.cargo[res] = self.cargo.get(res,0) + 1
+
+        self.fuel -= cost
+
+        return True
+
+
