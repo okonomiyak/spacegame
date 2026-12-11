@@ -1,0 +1,15 @@
+[world]
+chunk_size = 16
+seed = 12345
+
+[action_ticks]
+move = 10
+drill = 20
+
+[fuel_cost]
+move = 1
+drill = 2
+
+[drone]
+max_fuel = 100
+max_cargo = 20
