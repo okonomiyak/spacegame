@@ -1,5 +1,11 @@
+from __future__ import annotations
+from typing import TYPE_CHECKING
+
 from spacegame.config import CONFIG
 from spacegame.constants import Direction, Resource, Terrain
+
+if TYPE_CHECKING:
+    from spacegame.game import Request
 
 class OutOfFuelError(Exception):
     pass
@@ -13,6 +19,8 @@ class Drone:
         self.fuel = self.max_fuel
         self.cargo:dict[Resource, int] = {}
         self.max_cargo = CONFIG["drone"]["max_cargo"]
+        self.busy = 0
+        self.current: Request | None = None
 
     def move(self, direction, game) -> bool:
         if not isinstance(direction,Direction):
