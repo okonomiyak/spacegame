@@ -1,8 +1,10 @@
 from __future__ import annotations
 from typing import TYPE_CHECKING
+from collections import defaultdict
 
 from spacegame.config import CONFIG
 from spacegame.constants import Direction, Resource, Terrain
+from spacegame.world import Tile
 
 if TYPE_CHECKING:
     from spacegame.game import Request
@@ -47,23 +49,28 @@ class Drone:
     
     def drill(self, game) -> bool:
         cost = CONFIG["fuel_cost"]["drill"]
+        tmp_dict = defaultdict(int)
 
         if self.fuel < cost:
             raise OutOfFuelError("燃料が足りません")
 
-        tile = game.world.get_tile(self.x,self.y)
+        tile:Tile = game.world.get_tile(self.x,self.y)
         res = tile.resource
+
         if res == Resource.NONE:
             return False
 
         if sum(self.cargo.values()) >= self.max_cargo:
             return False
 
-        tile.resource = Resource.NONE
+        tile.resource_amount -= 1
 
         self.cargo[res] = self.cargo.get(res,0) + 1
 
         self.fuel -= cost
+
+        if tile.resource_amount <= 0:
+            tile.resource = Resource.NONE
 
         return True
 

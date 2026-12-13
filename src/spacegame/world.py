@@ -8,6 +8,7 @@ from spacegame.constants import Resource, Terrain
 class Tile():
     terrain: Terrain
     resource: Resource
+    resource_amount:int
 
 class World:
     def __init__(self,seed) -> None:
@@ -34,7 +35,13 @@ class World:
             row = []
             for lx in range(size):
                 resource = Resource.STONE if rng.random() < 0.2 else Resource.NONE
-                row.append(Tile(Terrain.PLAIN,resource))
+                amout = 0
+
+                if resource != Resource.NONE:
+                    amout_array = CONFIG["Resources_amout"][resource.name]
+                    amout = rng.randint(amout_array[0],amout_array[1])
+                    
+                row.append(Tile(Terrain.PLAIN,resource,amout))
             tiles.append(row)
         
         return tiles 

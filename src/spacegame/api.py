@@ -24,7 +24,11 @@ def make_api(game:Game,drone:Drone):
 
 def _game_function(game:Game,drone:Drone,fn_name:str,*args):
     r = game.request(drone,fn_name,*args)
-    r.event.wait()
+
+    while not r.event.wait(timeout=0.1):
+        pass
+
     if r.error is not None:
         raise r.error
+    
     return r.result

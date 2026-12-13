@@ -38,8 +38,7 @@ class Game:
     def update(self):
         still_waiting = []
         self.tick += 1
-
-
+        
         for drone in self.drones:
             if drone.busy > 0:
                 drone.busy -= 1

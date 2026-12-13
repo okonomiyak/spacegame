@@ -13,3 +13,7 @@ drill = 2
 [drone]
 max_fuel = 100
 max_cargo = 20
+
+[Resources_amout]
+STONE = [50, 200]
+
