@@ -6,6 +6,10 @@ def make_api(game:Game,drone:Drone):
         return _game_function(game,drone,"move",direction)
     def drill():
         return _game_function(game,drone,"drill")
+    def unload():
+        return _game_function(game,drone,"unload")
+    def refuel():
+        return _game_function(game,drone,"refuel")
     def get_fuel():
         return drone.fuel
     def get_pos_x():
@@ -16,6 +20,8 @@ def make_api(game:Game,drone:Drone):
     return {
         "move":move,
         "drill":drill,
+        "unload":unload,
+        "refuel":refuel,
         "get_fuel":get_fuel,
         "get_pos_x":get_pos_x,
         "get_pos_y":get_pos_y

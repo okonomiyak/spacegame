@@ -2,6 +2,7 @@ import queue
 import threading
 from dataclasses import dataclass,field
 
+from spacegame.constants import Resource
 from spacegame.drone import Drone
 from spacegame.world import World
 from spacegame.config import CONFIG
@@ -23,6 +24,7 @@ class Game:
         self.tick = 0
         self.queue:queue.Queue[Request] = queue.Queue()
         self.waiting: list[Request]  = []
+        self.storage:dict[Resource,int] = {}
 
     def drone_at(self, x, y):
         for drone in self.drones:
@@ -61,6 +63,10 @@ class Game:
                             r.result = r.drone.move(*r.args,game=self)
                         case "drill":
                             r.result = r.drone.drill(self)
+                        case "unload":
+                            r.result = r.drone.unload(self)
+                        case "refuel":
+                            r.result = r.drone.refuel(self)
                         case _:
                             raise ValueError(f"不明なアクション{r.action}")
                         

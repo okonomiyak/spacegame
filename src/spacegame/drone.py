@@ -2,12 +2,13 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 from collections import defaultdict
 
+from spacegame import game
 from spacegame.config import CONFIG
 from spacegame.constants import Direction, Resource, Terrain
 from spacegame.world import Tile
 
 if TYPE_CHECKING:
-    from spacegame.game import Request
+    from spacegame.game import Request,Game
 
 class OutOfFuelError(Exception):
     pass
@@ -74,4 +75,33 @@ class Drone:
 
         return True
 
+    def unload(self,game:Game):
+        base_point = CONFIG["base"]["POINT"]
+        
+        if base_point[0] != self.x or base_point[1] != self.y:
+            return False
+        
+        if sum(self.cargo.values()) <= 0:
+            return False
+    
+        for res, amount in self.cargo.items():
+            game.storage[res] = game.storage.get(res,0) + amount 
+        
+        self.cargo.clear()
+
+        return True
+
+    def refuel(self,game:Game):
+        base_point = CONFIG["base"]["POINT"]
+        
+        if base_point[0] != self.x or base_point[1] != self.y:
+            return False
+        
+        if self.fuel == self.max_fuel:
+            return False
+            
+        self.fuel = self.max_fuel
+
+        return True
+        
 

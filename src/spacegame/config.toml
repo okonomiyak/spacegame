@@ -5,6 +5,7 @@ seed = 12345
 [action_ticks]
 move = 10
 drill = 20
+unload = 10
 
 [fuel_cost]
 move = 1
@@ -17,3 +18,5 @@ max_cargo = 20
 [Resources_amout]
 STONE = [50, 200]
 
+[base]
+POINT = [0,0]
