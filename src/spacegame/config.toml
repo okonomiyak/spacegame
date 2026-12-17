@@ -6,6 +6,7 @@ seed = 12345
 move = 10
 drill = 20
 unload = 10
+refuel = 10
 
 [fuel_cost]
 move = 1

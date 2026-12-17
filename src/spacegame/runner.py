@@ -31,7 +31,8 @@ class ScriptRunner:
         env["South"] = Direction.SOUTH
         env["East"] = Direction.EAST
         env["West"] = Direction.WEST
-        
+        env["__builtins__"] = {}
+
         try:
             exec(self.source,env)
         except Exception as e:

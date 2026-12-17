@@ -3,6 +3,7 @@ import threading
 from dataclasses import dataclass,field
 
 from spacegame.constants import Resource
+
 from spacegame.drone import Drone
 from spacegame.world import World
 from spacegame.config import CONFIG
@@ -79,3 +80,4 @@ class Game:
                     r.event.set()
 
             self.waiting = still_waiting
+

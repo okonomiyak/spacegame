@@ -1,4 +1,5 @@
 from __future__ import annotations
+import re
 from typing import TYPE_CHECKING
 from collections import defaultdict
 
@@ -93,15 +94,18 @@ class Drone:
 
     def refuel(self,game:Game):
         base_point = CONFIG["base"]["POINT"]
-        
+       
         if base_point[0] != self.x or base_point[1] != self.y:
             return False
         
         if self.fuel == self.max_fuel:
             return False
-            
-        self.fuel = self.max_fuel
+       
+        needed = self.max_fuel - self.fuel
+
+        tmp = min(needed,game.storage[Resource.FUEL])
+        
+        self.fuel += tmp
+        game.storage[Resource.FUEL] -= tmp
 
         return True
-        
-
