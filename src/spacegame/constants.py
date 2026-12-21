@@ -27,3 +27,5 @@ class Resource(Enum):
     CRYSTAL = auto()
     UNKNOWN = auto()
     FUEL = auto()
+
+

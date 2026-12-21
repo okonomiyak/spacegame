@@ -1,7 +1,5 @@
-import threading
 import time
 
-from spacegame.api import make_api
 from spacegame.constants import Direction,Resource
 from spacegame.game import Game
 from spacegame.runner import ScriptRunner
@@ -165,7 +163,7 @@ refuel()
 def test_runner_unload():
     g = Game(42)
 
-    source = "print('hi')"
+    source = "print()"
     runner = ScriptRunner(g, g.drones[0], source)
     runner.start()
     # update() を回す(前のテストと同じ)
@@ -182,3 +180,24 @@ def test_runner_unload():
 
     assert not runner.is_running()
     assert runner.error is None
+
+def test_runner_print():
+    g = Game(42)
+
+    source = "print('hi')"
+    runner = ScriptRunner(g, g.drones[0], source)
+    runner.start()
+
+    for _ in range(5):                            # ゲームループの代わり
+        g.update()
+        if not runner.is_running():
+            break
+        time.sleep(0.001)
+
+    runner.stop()
+
+    runner.join(1)
+
+    assert not runner.is_running()
+    assert runner.error is None
+    print(g.log)

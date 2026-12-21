@@ -16,17 +16,19 @@ def make_api(game:Game,drone:Drone):
         return drone.x
     def get_pos_y():
         return drone.y
+    def player_print(*arrs):
+        game.add_log(*arrs)
 
     return {
         "move":move,
         "drill":drill,
         "unload":unload,
         "refuel":refuel,
+        "print":player_print,
         "get_fuel":get_fuel,
         "get_pos_x":get_pos_x,
         "get_pos_y":get_pos_y
     }
-
 
 def _game_function(game:Game,drone:Drone,fn_name:str,*args):
     r = game.request(drone,fn_name,*args)

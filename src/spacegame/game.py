@@ -1,3 +1,4 @@
+from os.path import join
 import queue
 import threading
 from dataclasses import dataclass,field
@@ -26,6 +27,10 @@ class Game:
         self.queue:queue.Queue[Request] = queue.Queue()
         self.waiting: list[Request]  = []
         self.storage:dict[Resource,int] = {}
+        self.log:list[str] = []
+    
+    def add_log(self, *arrs):
+        self.log.append(" ".join(map(str,arrs)))
 
     def drone_at(self, x, y):
         for drone in self.drones:

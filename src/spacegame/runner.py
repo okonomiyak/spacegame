@@ -4,6 +4,8 @@ import sys
 
 from spacegame.constants import Direction
 from spacegame.api import make_api
+from spacegame.sandbox import SAFE_BUILTINS, check
+
 
 class ScriptRunner:
     def __init__(self,game,drone,source) -> None:
@@ -14,7 +16,6 @@ class ScriptRunner:
         self.thread: threading.Thread | None = None
         self.stop_requested:bool = False
 
-
     def tracer(self,frame, event, arg):
         if self.stop_requested:
             raise ScriptStop("Stop")
@@ -24,6 +25,7 @@ class ScriptRunner:
         self.thread = threading.Thread(target=self._run,daemon=True)
         self.thread.start()
 
+
     def _run(self):
         sys.settrace(self.tracer)
         env = make_api(self.game,self.drone)
@@ -31,9 +33,10 @@ class ScriptRunner:
         env["South"] = Direction.SOUTH
         env["East"] = Direction.EAST
         env["West"] = Direction.WEST
-        env["__builtins__"] = {}
+        env["__builtins__"] = SAFE_BUILTINS
 
         try:
+            check(self.source)
             exec(self.source,env)
         except Exception as e:
             self.error = e
