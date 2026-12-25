@@ -29,10 +29,10 @@ class ScriptRunner:
     def _run(self):
         sys.settrace(self.tracer)
         env = make_api(self.game,self.drone)
-        env["North"] = Direction.NORTH
-        env["South"] = Direction.SOUTH
-        env["East"] = Direction.EAST
-        env["West"] = Direction.WEST
+        env["NORTH"] = Direction.NORTH
+        env["SOUTH"] = Direction.SOUTH
+        env["EAST"] = Direction.EAST
+        env["WEST"] = Direction.WEST
         env["__builtins__"] = SAFE_BUILTINS
 
         try:
